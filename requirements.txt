@@ -1,0 +1,48 @@
+# AbletonTelekeneesis — Python Requirements
+# FIXED for: macOS 13.7.1 Ventura, Intel Core i7, Python 3.11.x (via pyenv/Homebrew)
+# DO NOT use Python 3.14 — scipy, grpcio, soundfile have no stable wheels for 3.14+Intel
+# Use Python 3.11: pyenv install 3.11.9 && pyenv local 3.11.9
+
+# === CORE MCP SERVER (from LivePilot base) ===
+# FastMCP pinned: 3.0.x line works with pydantic <2.12 on Python 3.11
+fastmcp>=3.0.0,<3.3.0
+
+# numpy: 3.11 wheels available, cap below 2.0 for scipy compat
+numpy>=1.24.0,<2.0.0
+
+# MIDI utilities
+midiutil>=1.2.1
+pretty_midi>=0.2.11
+
+# === AUDIO & SIGNAL PROCESSING ===
+# soundfile: needs libsndfile — install via: brew install libsndfile
+# Then: DYLD_LIBRARY_PATH=$(brew --prefix libsndfile)/lib pip install soundfile
+soundfile>=0.13.1
+
+# pyloudnorm: pure Python, no native deps
+pyloudnorm>=0.2.0
+
+# scipy: use 1.11.x — last stable with 3.11 Intel wheels from PyPI
+# 1.17.x from LivePilot requires Python 3.12+, BROKEN on Python 3.11
+scipy>=1.11.0,<1.12.0
+
+# mutagen: audio metadata, pure Python
+mutagen>=1.47.0
+
+# === SPLICE INTEGRATION (gRPC) ===
+# grpcio: 1.60.x has Intel macOS wheels for Python 3.11
+grpcio>=1.60.0,<1.65.0
+protobuf>=4.25.0,<5.0.0
+
+# === NEW: USER LEARNING + MEMORY GRAPH ===
+# aiosqlite: async SQLite, pure Python — no issues
+aiosqlite>=0.20.0
+
+# sentence-transformers with CPU-only torch for Intel Mac
+# IMPORTANT: Install torch CPU-only FIRST (avoids 2GB+ GPU download):
+# pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+# Then: pip install sentence-transformers==3.0.1
+sentence-transformers>=2.7.0,<3.1.0
+
+# === OPTIONAL: DEV/TEST ===
+# pip install pytest pytest-asyncio
