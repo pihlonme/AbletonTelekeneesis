@@ -9,6 +9,10 @@
 
 ---
 
+## Current repository status
+
+**Design scaffold — not an installable release.** This repository currently contains documentation, a dependency proposal and a disabled setup entry point. The LivePilot-derived runtime, desktop application, launcher, Remote Script and analyzer described below are planned capabilities, not implemented or validated features of this checkout. No Ableton connection is available from this repository alone.
+
 ## What is AbletonTelekeneesis?
 
 AbletonTelekeneesis is a next-generation agentic MCP production system for Ableton Live 12. It starts from the deep foundation of LivePilot (430 tools, 53 domains, device atlas, Splice integration, spectral analysis) and supercharges it with:
@@ -95,33 +99,16 @@ AbletonTelekeneesis is a next-generation agentic MCP production system for Ablet
 
 ## Installation
 
-> Full installation guide coming. Desktop app installer will handle most of this automatically.
+Installation is intentionally disabled. `bash setup.sh` exits with status 1 before making system or configuration changes. Do not use the historical setup script as an installer.
 
-### Prerequisites
-- macOS 12+ or Windows 10+
-- Ableton Live 12 (Suite or Standard)
-- Node.js >= 18
-- Python >= 3.11
-- Max for Live (for spectral analyzer)
+Release prerequisites:
 
-### Quick Start (Manual)
-```bash
-# Clone the repo
-git clone https://github.com/pihlonme/AbletonTelekeneesis.git
-cd AbletonTelekeneesis
+- Import the required runtime, desktop app, launcher and Ableton Remote Script through a reviewed change; verify upstream licensing and attribution.
+- Lock and verify dependencies for each supported OS and architecture.
+- Provide a tested, non-destructive installer that preserves existing MCP configuration, requires explicit consent for system changes, and supports rollback.
+- Validate a read-only Ableton connection before enabling any execution capability.
 
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Install Node dependencies (desktop app)
-cd desktop && npm install
-
-# Copy Remote Script to Ableton
-# See docs/installation.md for path details
-
-# Start desktop app
-npm run dev
-```
+No Homebrew, Node, Python or Perplexity setup is required to read the design.
 
 ---
 
